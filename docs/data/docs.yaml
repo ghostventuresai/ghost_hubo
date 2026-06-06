@@ -1395,6 +1395,9 @@ config:
       style: monokai
       tabWidth: 4
       wrapperClass: highlight
+    rst:
+      highlight:
+        classNaming: long
     tableOfContents:
       endLevel: 3
       ordered: false
