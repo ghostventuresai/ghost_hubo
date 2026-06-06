@@ -80,6 +80,22 @@ Colors: {{ $colors }}|
 	}
 }
 
+func TestImagingConfigPerFormat(t *testing.T) {
+	files := `
+-- hugo.toml --
+-- assets/sunset.jpg --
+sourcefilename: ../testdata/sunset.jpg
+-- layouts/home.html --
+{{ $img := resources.Get "sunset.jpg" }}
+{{ $img := $img.Process "fit 100x100 avif" }}
+Avif: {{ $img.RelPermalink }}|
+
+`
+
+	b := hugolib.Test(t, files)
+	b.AssertFileContent("public/index.html", "Avif: /sunset_hu_dd35e3450d668cdb.avif|")
+}
+
 func TestImageCropSmartKeepsTargetSizeIssue13688(t *testing.T) {
 	t.Parallel()
 

@@ -92,6 +92,9 @@ var allDecoderSetups = map[string]decodeWeight{
 			if _, found := m["quality"]; found {
 				hugo.DeprecateWithLogger("project config key imaging.quality", "Set the quality per format instead with imaging.jpeg.quality, imaging.webp.quality and/or imaging.avif.quality.", "v0.164.0", p.logger.Logger())
 			}
+			if _, found := m["compression"]; found {
+				hugo.DeprecateWithLogger("project config key imaging.compression", "Set the compression type per format instead with imaging.webp.compression and/or imaging.avif.compression.", "v0.164.0", p.logger.Logger())
+			}
 			var err error
 			p.c.Imaging, err = images.DecodeConfig(m)
 			return err
